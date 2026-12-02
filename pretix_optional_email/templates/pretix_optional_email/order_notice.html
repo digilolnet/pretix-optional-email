@@ -1,0 +1,11 @@
+{% load i18n %}
+<div class="alert alert-warning">
+    <p><strong>{% trans "Save the link to this page." %}</strong>
+    {% blocktrans trimmed %}
+        This order has no email address, so we cannot send you your tickets or
+        this link. Bookmark this page or copy the link below; without it you
+        cannot get back to your order.
+    {% endblocktrans %}</p>
+    <p><input type="text" class="form-control" readonly value="{{ url }}"
+              aria-label="{% trans "Link to this order" %}" onfocus="this.select()"></p>
+</div>

@@ -1,0 +1,39 @@
+[project]
+name = "pretix-optional-email"
+dynamic = ["version"]
+description = "Lets pretix customers check out without an email address"
+readme = "README.md"
+license = "Apache-2.0"
+keywords = ["pretix"]
+authors = [{name = "Laurynas Četyrkinas", email = "laurynas@digilol.net"}]
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pretix>=2025.1.0", "pytest", "pytest-django"]
+
+[project.entry-points."pretix.plugin"]
+pretix_optional_email = "pretix_optional_email:PretixPluginMeta"
+
+[project.entry-points."distutils.commands"]
+build = "pretix_plugin_build.build:CustomBuild"
+
+[build-system]
+requires = ["setuptools", "pretix-plugin-build"]
+
+[project.urls]
+repository = "https://github.com/digilolnet/pretix-optional-email"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = {attr = "pretix_optional_email.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["pretix_optional_email*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "pretix.testutils.settings"
